@@ -1,0 +1,8 @@
+item,item_label,count,share_of_raw_pct,share_of_removed_pct
+raw,原始事件,97717,100.00,
+duplicate,剔除-重复,312,0.32,26.94
+missing_value,剔除-空值/无效值,287,0.29,24.78
+future_time,剔除-未来时间,264,0.27,22.80
+orphan_dimension,剔除-维表失联,295,0.30,25.47
+removed_total,剔除合计,1158,1.19,100.00
+clean,清洗后保留,96559,98.81,

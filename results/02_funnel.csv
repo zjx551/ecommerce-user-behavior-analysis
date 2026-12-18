@@ -1,0 +1,5 @@
+stage,stage_label,users,step_conversion_pct,overall_conversion_pct,dropped_users
+browse,浏览,6100,,100.00,
+favorite,收藏,2245,36.80,36.80,3855
+cart,加购,880,39.20,14.43,1365
+purchase,购买,349,39.66,5.72,531
