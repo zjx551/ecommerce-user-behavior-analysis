@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pipeline (regenerate data, clean, metrics, report)
+        run: python run_all.py
+
+      - name: Verify committed data/results are byte-identical to regenerated output
+        run: git diff --exit-code -- data results audit
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Upload report and result tables
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecommerce-analysis-results
+          path: |
+            results/
+            audit/removed_rows.csv
